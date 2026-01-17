@@ -1,0 +1,11 @@
+### v1.0.0
+- 初始版本发布
+- 基础组件：Button、Label、Entry、Check、Select、Slider
+- 布局系统：HBox、VBox、Grid、Border
+- 高级组件：Dialog、List、Table、Tree、ProgressBar
+- Canvas 自定义绘图：Painter API
+- 键盘/鼠标事件系统
+- 主题系统
+- OpenGL 硬件加速渲染
+- 跨平台支持（Windows、macOS、Linux）
+- cjpm build 一键构建系统

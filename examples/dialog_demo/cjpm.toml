@@ -1,0 +1,14 @@
+[package]
+  cjc-version = "1.0.3"
+  name = "dialog_demo"
+  description = "Dialog demo using gui4cj"
+  version = "1.0.0"
+  target-dir = "target"
+  src-dir = "src"
+  output-type = "executable"
+  compile-option = ""
+  link-option = ""
+  package-configuration = {}
+
+[dependencies]
+  gui4cj = { path = "../.." }

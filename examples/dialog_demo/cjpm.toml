@@ -12,3 +12,46 @@
 
 [dependencies]
   gui4cj = { path = "../.." }
+  
+# ============================================
+# Linux x86_64 配置
+# ============================================
+[target.x86_64-unknown-linux-gnu]
+  compile-option = ""
+  link-option = "-lgui4cj_native -lGL -lglfw -lpng -lm -ldl -lpthread"
+# ============================================
+# Linux aarch64 配置
+# ============================================
+[target.aarch64-unknown-linux-gnu]
+  compile-option = ""
+  link-option = "-lgui4cj_native -lGL -lglfw -lpng -lm -ldl -lpthread"
+
+# ============================================
+# macOS x86_64 (Intel) 配置
+# ============================================
+[target.x86_64-apple-darwin]
+  compile-option = ""
+  link-option = "-lgui4cj_native -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo -lglfw -lpng"
+
+# ============================================
+# macOS ARM64 (Apple Silicon) 配置
+# ============================================
+[target.aarch64-apple-darwin]
+  compile-option = ""
+  link-option = "-lgui4cj_native -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo -lglfw -lpng"
+
+# ============================================
+# Windows x86_64 (MinGW) 配置
+# ============================================
+[target.x86_64-pc-windows-gnu]
+  compile-option = ""
+  link-option = "-lgui4cj_native -lopengl32 -lgdi32 -luser32 -lglfw3 -lpng"
+
+# ============================================
+# Windows x86_64 (MSVC) 配置
+# ============================================
+[target.x86_64-pc-windows-msvc]
+  compile-option = ""
+  link-option = "-lgui4cj_native -lopengl32 -lgdi32 -luser32"
+
+

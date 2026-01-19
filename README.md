@@ -38,7 +38,6 @@
 
 **运行方式：**
 ```bash
-export GUI4CJ_ROOT=/path/to/gui4cj
 cd examples/tank_battle
 cjpm build && cjpm run
 ```
@@ -47,7 +46,6 @@ cjpm build && cjpm run
 
 **运行方式：**
 ```bash
-export GUI4CJ_ROOT=/path/to/gui4cj
 cd examples/dialog_demo
 cjpm build && cjpm run
 ```
@@ -257,20 +255,14 @@ sudo dnf install glfw-devel libpng-devel mesa-libGL-devel cmake gcc gcc-c++
 sudo pacman -S glfw-x11 libpng mesa cmake
 ```
 
-#### 2. 设置环境变量
-
-```bash
-export GUI4CJ_ROOT=/path/to/gui4cj
-```
-
-#### 3. 构建
+#### 2. 构建
 
 ```bash
 cd /path/to/gui4cj
 cjpm build
 ```
 
-#### 4. 运行测试
+#### 3. 运行测试
 
 ```bash
 cjpm test
@@ -286,13 +278,7 @@ cjpm test
 brew install glfw libpng cmake
 ```
 
-#### 2. 设置环境变量
-
-```bash
-export GUI4CJ_ROOT=/path/to/gui4cj
-```
-
-#### 3. 构建
+#### 2. 构建
 
 ```bash
 cd /path/to/gui4cj
@@ -310,19 +296,7 @@ cjpm build
 - **GLFW**: https://www.glfw.org/download.html
 - **libpng**: 可通过 vcpkg 安装
 
-#### 2. 设置环境变量
-
-**PowerShell:**
-```powershell
-$env:GUI4CJ_ROOT = "C:\path\to\gui4cj"
-```
-
-**CMD:**
-```cmd
-set GUI4CJ_ROOT=C:\path\to\gui4cj
-```
-
-#### 3. 构建
+#### 2. 构建
 
 ```powershell
 cd C:\path\to\gui4cj
@@ -333,15 +307,9 @@ cjpm build
 
 ## 🚀 使用 gui4cj 到你的项目
 
-### 1. 设置环境变量
+### 1. 创建项目
 
-```bash
-export GUI4CJ_ROOT=/path/to/gui4cj
-```
-
-### 2. 创建项目
-
-创建 `cjpm.toml`:
+创建 `cjpm.toml`（完整配置）:
 
 ```toml
 [package]
@@ -349,12 +317,40 @@ export GUI4CJ_ROOT=/path/to/gui4cj
   name = "my_app"
   version = "1.0.0"
   output-type = "executable"
+  target-dir = "target"
+  src-dir = "src"
 
 [dependencies]
   gui4cj = { path = "/path/to/gui4cj" }
+
+# Linux x86_64
+[target.x86_64-unknown-linux-gnu]
+  link-option = "-lgui4cj_native -lGL -lglfw -lpng -lm -ldl -lpthread"
+
+# Linux aarch64
+[target.aarch64-unknown-linux-gnu]
+  link-option = "-lgui4cj_native -lGL -lglfw -lpng -lm -ldl -lpthread"
+
+# macOS Intel
+[target.x86_64-apple-darwin]
+  link-option = "-lgui4cj_native -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo -lglfw -lpng"
+
+# macOS Apple Silicon
+[target.aarch64-apple-darwin]
+  link-option = "-lgui4cj_native -framework OpenGL -framework Cocoa -framework IOKit -framework CoreVideo -lglfw -lpng"
+
+# Windows MinGW
+[target.x86_64-pc-windows-gnu]
+  link-option = "-lgui4cj_native -lopengl32 -lgdi32 -luser32 -lglfw3 -lpng"
+
+# Windows MSVC
+[target.x86_64-pc-windows-msvc]
+  link-option = "-lgui4cj_native -lopengl32 -lgdi32 -luser32"
 ```
 
-### 3. 编写代码
+> 💡 `link-option` 用于链接 gui4cj 的 native 库和系统依赖库。
+
+### 2. 编写代码
 
 创建 `src/main.cj`:
 
@@ -377,7 +373,7 @@ main(): Int64 {
 }
 ```
 
-### 4. 构建运行
+### 3. 构建运行
 
 ```bash
 cjpm build
@@ -780,11 +776,12 @@ cjpm clean
 cjpm build
 ```
 
-### Q: 构建时报错 "can not find path '/target/release/gui4cj'"？
+### Q: 链接时报错找不到 gui4cj_native？
 
-确保已设置 `GUI4CJ_ROOT` 环境变量：
-```bash
-export GUI4CJ_ROOT=/path/to/gui4cj
+确保用户项目的 `cjpm.toml` 中配置了正确的 `link-option`：
+```toml
+[target.x86_64-unknown-linux-gnu]
+  link-option = "-lgui4cj_native -lGL -lglfw -lpng -lm -ldl -lpthread"
 ```
 
 ### Q: 如何固定窗口大小？

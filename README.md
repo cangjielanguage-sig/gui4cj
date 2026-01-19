@@ -264,6 +264,7 @@ cjpm build
 
 #### 3. 运行测试
 
+放开 `cjpm.toml` 测试注释
 ```bash
 cjpm test
 ```
